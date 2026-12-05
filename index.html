@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Campus Surveillance Simulator (scaffold, TBD)</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <a class="skip" href="#sim">Skip to simulation</a>
+  <header class="top">
+    <h1>Campus Surveillance Simulator <span class="tbd">TBD</span></h1>
+    <p class="meta">IS 201 Computer Ethics · Final Project · Group name, members and scenario text: TBD. Simulated data only.</p>
+  </header>
+  <main class="layout">
+    <section class="panel" aria-labelledby="controls-h">
+      <h2 id="controls-h">Controls</h2>
+      <p class="note">Decision variables TBD (pending the official project requirements).</p>
+      <div id="controls"></div>
+      <div class="row">
+        <button id="btn-step" type="button">Step</button>
+        <button id="btn-run" type="button" aria-pressed="false">Run</button>
+        <button id="btn-reset" type="button">Reset</button>
+      </div>
+    </section>
+    <section class="panel" id="sim" aria-labelledby="sim-h">
+      <h2 id="sim-h">Simulation</h2>
+      <p class="note">Events / logs feed (placeholder). Fake data only.</p>
+      <ol id="feed" class="feed" aria-live="polite"></ol>
+    </section>
+    <section class="panel" aria-labelledby="scores-h">
+      <h2 id="scores-h">Scores</h2>
+      <p class="note">Indicators and scoring TBD.</p>
+      <ul id="scores" class="scores"></ul>
+    </section>
+  </main>
+  <footer class="foot">Scaffold only. Labels are generic until the official requirements arrive.</footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
