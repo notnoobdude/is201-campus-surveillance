@@ -76,5 +76,35 @@
     }).filter(Boolean);
   }
 
-  window.SIM_ENGINE = { compute, why, tradeoff, ifText, sign, varById, indById, ruleEffect };
+  // Compare two setups using the same compute() path. Delta is B minus A (signed).
+  function compare(stateA, stateB) {
+    const A = compute(stateA), B = compute(stateB);
+    const vars = D.VARIABLES.filter(v => stateA[v.id] !== stateB[v.id]).map(v => ({
+      id: v.id,
+      label: v.label.replace(/ \(default.*$/, ""),
+      optionA: v.options[stateA[v.id]],
+      optionB: v.options[stateB[v.id]]
+    }));
+    const inds = D.INDICATORS.map(i => ({
+      i,
+      a: A[i.id],
+      b: B[i.id],
+      delta: B[i.id].score - A[i.id].score
+    }));
+    const diffs = [];
+    D.INDICATORS.forEach(i => {
+      const mapA = Object.fromEntries(A[i.id].parts.map(p => [p.key, p]));
+      const mapB = Object.fromEntries(B[i.id].parts.map(p => [p.key, p]));
+      const keys = new Set([...Object.keys(mapA), ...Object.keys(mapB)]);
+      keys.forEach(k => {
+        const pe = mapA[k] ? mapA[k].effect : 0;
+        const ne = mapB[k] ? mapB[k].effect : 0;
+        if (pe !== ne) diffs.push({ i, key: k, part: mapB[k] || mapA[k], from: pe, to: ne });
+      });
+    });
+    return { A, B, vars, inds, diffs };
+  }
+
+  window.SIM_ENGINE = { compute, why, tradeoff, compare, ifText, sign, varById, indById, ruleEffect };
+
 })();

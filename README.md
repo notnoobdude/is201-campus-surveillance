@@ -20,3 +20,9 @@ Plain HTML, CSS and JavaScript. No build step, no dependencies; every path is re
 Values with `hyp: true` in `js/data.js` are hypothetical (the doc gives only a direction) and are labelled in the UI. Search the pages for `TODO for group` to find content the group still has to write.
 
 Run locally: `python3 -m http.server` in this folder.
+
+## Simulator additions
+
+- **Compare mode** on `simulator.html`: Pin as A, then change decisions as B. Side-by-side scores, signed deltas, differing variables, and the rules/interactions whose effects differ. Swap, Load A, and Clear pin.
+- **Indicator trace**: click or keyboard-activate a score to see every rule and interaction that fired, with baseline, sum, cap and final score. Escape closes. Matching rows in the rules table are highlighted.
+- **Presets**: Neutral, the doc's recommended setup (on-premises and edge), Privacy first, and Widest reach. Each has a one-line rationale. Privacy first and the two recommended hosting variants include judgement calls for the group to confirm.

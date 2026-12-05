@@ -22,6 +22,14 @@
   $("#vars-table").innerHTML = "<tr><th>#</th><th>Decision variable</th><th>Option A</th><th>Option B</th><th>Option C</th></tr>" +
     D.VARIABLES.map((v, i) => "<tr><td class='mono'>V" + (i + 1) + "</td><td>" + esc(v.label) + "</td>" + v.options.map(o => "<td>" + esc(o.label) + "</td>").join("") + "</tr>").join("");
 
+
+  // 2b. presets (same list as the simulator)
+  const optLabel = (id, i) => E.varById[id].options[i].key + " " + E.varById[id].options[i].label;
+  $("#presets-table").innerHTML = '<div class="tablewrap"><table><caption>Simulator presets</caption><thead><tr><th>Preset</th><th>Decisions (A / B / C as set)</th><th>Rationale (from the doc, or noted as a judgement call)</th></tr></thead><tbody>' +
+    D.PRESETS.map(p => "<tr id='preset-" + p.id + "'><td><b>" + esc(p.label) + "</b></td><td class='mono'>" +
+      D.VARIABLES.map(v => esc(v.label.replace(/ \(default.*$/, "")) + ": " + optLabel(v.id, p.state[v.id])).join("<br>") +
+      "</td><td>" + esc(p.note) + "</td></tr>").join("") + "</tbody></table></div>";
+
   // 3. indicators
   const doc = id => DOC[id];
   $("#indicators").innerHTML = D.INDICATORS.map(i => {

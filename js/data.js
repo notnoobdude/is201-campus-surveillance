@@ -175,10 +175,26 @@
   ];
 
   const PRESETS = [
-    { id: "default", label: "Neutral start (all B)", note: "Starting state: option B everywhere (retention 30 days).", state: { coverage: 1, analytics: 1, retention: 1, access: 1, transparency: 1, hosting: 1 } },
-    { id: "rec", label: "Recommended setup (doc): on-premises storage", note: "The doc's strongest overall package: entrances only, record-only analytics, 30-day retention, security staff with audit logs, published policy with notice and a student-faculty oversight board, on-premises storage. The doc says 'on-premises storage or edge processing'; this button picks on-premises storage.", state: { coverage: 0, analytics: 0, retention: 1, access: 1, transparency: 2, hosting: 1 } },
-    { id: "rec-edge", label: "Recommended setup (doc): edge variant", note: "Same package with on-premises edge processing and low-power cameras (the doc's other hosting wording).", state: { coverage: 0, analytics: 0, retention: 1, access: 1, transparency: 2, hosting: 2 } },
-    { id: "max-reach", label: "Widest reach (comparison scenario)", note: "Build-added comparison, not from the doc: facial recognition in dorm hallways and classrooms, indefinite retention, open access, signage only, third-party cloud. It shows the doc's warning combination.", state: { coverage: 2, analytics: 2, retention: 2, access: 2, transparency: 0, hosting: 0 } }
+    { id: "default", label: "Neutral start (all B)",
+      rationale: "Option B on every variable, including 30-day retention, as a middle starting point for comparison.",
+      note: "Starting state: option B everywhere (retention 30 days). Not a recommended package; a midpoint so other presets can be compared against it.",
+      state: { coverage: 1, analytics: 1, retention: 1, access: 1, transparency: 1, hosting: 1 } },
+    { id: "rec", label: "Recommended setup (doc): on-premises storage",
+      rationale: "The doc's strongest overall package: entrances only, record only, 30-day retention, security with audit logs, published policy and an oversight board, on-premises storage.",
+      note: "The doc's strongest overall package: entrances only, record-only analytics, 30-day retention, security staff with audit logs, published policy with notice and a student-faculty oversight board, on-premises storage. The doc says 'on-premises storage or edge processing'; this button picks on-premises storage. The group should confirm hosting (on-premises vs edge).",
+      state: { coverage: 0, analytics: 0, retention: 1, access: 1, transparency: 2, hosting: 1 } },
+    { id: "rec-edge", label: "Recommended setup (doc): edge variant",
+      rationale: "The same recommended package, with on-premises edge processing and low-power cameras (the doc's other hosting wording).",
+      note: "Same package as the recommended setup, with on-premises edge processing and low-power cameras. The group should confirm hosting (on-premises vs edge).",
+      state: { coverage: 0, analytics: 0, retention: 1, access: 1, transparency: 2, hosting: 2 } },
+    { id: "privacy", label: "Privacy first",
+      rationale: "The doc's privacy-protective options: entrances only, record only, 15-day retention, security with audit logs, published policy and an oversight board, and on-premises edge processing. 15 days vs the overall package's 30, and edge vs on-premises storage, are judgement calls for the group to confirm.",
+      note: "Chosen from the doc's privacy tables and interaction recommendations: coverage limited to entrances and recording only (privacy intrusion 'goes down / better'); short retention and deletion (data-collection risk); access limited to security staff with audit logs (limit access and ensure accountability); published policy, notices and an oversight board (data rights); edge processing with short retention 'keeps the data local and small'. Unlike the overall recommended package, this uses 15-day retention (the pairing 'Record only with 15-day retention') rather than 30. The group still needs to agree 15 vs 30 days, and on-premises storage vs edge hosting.",
+      state: { coverage: 0, analytics: 0, retention: 0, access: 1, transparency: 2, hosting: 2 } },
+    { id: "max-reach", label: "Widest reach (comparison scenario)",
+      rationale: "A build-added contrast, not a doc recommendation: facial recognition in dorms and classrooms, indefinite retention, open access, signage only, third-party cloud.",
+      note: "Build-added comparison, not from the doc: facial recognition in dorm hallways and classrooms, indefinite retention, open access, signage only, third-party cloud. It shows the doc's warning combination (facial recognition together with long retention and broad access).",
+      state: { coverage: 2, analytics: 2, retention: 2, access: 2, transparency: 0, hosting: 0 } }
   ];
 
   window.SIM_DATA = { META, MODEL, VARIABLES, INDICATORS, RULES, INTERACTIONS, PRESETS };

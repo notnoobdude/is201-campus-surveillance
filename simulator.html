@@ -31,6 +31,18 @@
   </div></section>
  </div>
  <div>
+  <section class="sheet" id="compare" aria-labelledby="h-cmp"><header><h2 id="h-cmp">§ A2 · Compare A vs B</h2><span class="no">pin a setup, then change it</span></header>
+  <div class="body">
+   <div class="cmp-ctrl" role="toolbar" aria-label="Compare mode">
+    <button type="button" id="btn-pin" aria-pressed="false">Pin as A</button>
+    <button type="button" id="btn-swap" disabled>Swap A and B</button>
+    <button type="button" id="btn-load-a" disabled>Load A</button>
+    <button type="button" id="btn-clear-pin" disabled>Clear pin</button>
+   </div>
+   <p class="legend mono" id="compare-status"></p>
+   <div id="compare-body" hidden></div>
+  </div></section>
+
   <section class="sheet" aria-labelledby="h-ind"><header><h2 id="h-ind">§ B · Consequence register</h2><span class="no">8 indicators · 0–100 · higher is better</span></header>
   <div class="body" id="indicators"></div></section>
 

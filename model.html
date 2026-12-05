@@ -18,7 +18,7 @@
 <nav class="tabs" aria-label="Pages"><a href="./index.html"><span>01</span>Home</a><a href="./simulator.html"><span>02</span>Simulator</a><a href="./model.html" aria-current="page"><span>03</span>How the Model Works</a><a href="./references.html"><span>04</span>References, AI Use, Contributions</a></nav>
 <main id="main">
 
-<nav class="toc" aria-label="On this page"><a href="#calc">Calculation</a><a href="#vars">Variables</a><a href="#inds">Indicators</a><a href="#rules">Rules</a><a href="#ints">Interactions</a><a href="#limits">Assumptions and limits</a><a href="#hyp">Hypothetical values</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#calc">Calculation</a><a href="#vars">Variables</a><a href="#presets">Presets</a><a href="#inds">Indicators</a><a href="#rules">Rules</a><a href="#ints">Interactions</a><a href="#limits">Assumptions and limits</a><a href="#hyp">Hypothetical values</a></nav>
 <section class="sheet" id="calc" aria-labelledby="h-calc"><header><h2 id="h-calc">§ 01 · The calculation</h2><span class="no"><span class="hyp">values are hypothetical</span></span></header>
 <div class="body cols"><div>
  <p class="lede">score = clamp( 50 + &Sigma; rule effects + &Sigma; interaction effects , 0 , 100 )</p>
@@ -33,6 +33,10 @@
 <section class="sheet" id="vars" aria-labelledby="h-vars"><header><h2 id="h-vars">§ 02 · Decision variables</h2><span class="no">6 variables · 3 options each (from the doc)</span></header>
 <div class="body"><div class="tablewrap"><table id="vars-table"></table></div>
 <p class="legend mono">Retention is undecided between 15 and 30 days in the group; the simulator defaults to 30 days and this needs group agreement. The doc&rsquo;s recommended hosting reads &ldquo;on-premises storage or edge processing&rdquo;, so the simulator offers both as presets.</p></div></section>
+
+<section class="sheet" id="presets" aria-labelledby="h-presets"><header><h2 id="h-presets">§ 02b · Presets</h2><span class="no">generated from js/data.js</span></header>
+<div class="body"><p>Each preset is a starting combination of the six decisions. The Privacy first preset uses the doc&rsquo;s privacy-protective options; two of its choices (15-day vs 30-day retention, and edge vs on-premises storage) are judgement calls for the group to confirm. The table is generated from the same <code>PRESETS</code> list the simulator uses.</p>
+<div id="presets-table"></div></div></section>
 
 <section id="inds" aria-labelledby="h-inds"><h2 id="h-inds" class="label" style="margin:0 0 .6rem">§ 03 · Consequence indicators</h2><div id="indicators"></div></section>
 
