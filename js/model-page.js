@@ -25,9 +25,9 @@
 
   // 2b. presets (same list as the simulator)
   const optLabel = (id, i) => E.varById[id].options[i].key + " " + E.varById[id].options[i].label;
-  $("#presets-table").innerHTML = '<div class="tablewrap"><table><caption>Simulator presets</caption><thead><tr><th>Preset</th><th>Decisions (A / B / C as set)</th><th>Rationale (from the doc, or noted as a judgement call)</th></tr></thead><tbody>' +
+  $("#presets-table").innerHTML = '<div class="tablewrap"><table><caption>Simulator presets</caption><thead><tr><th>Preset</th><th>Decisions (A / B / C as set)</th><th>Rationale</th></tr></thead><tbody>' +
     D.PRESETS.map(p => "<tr id='preset-" + p.id + "'><td><b>" + esc(p.label) + "</b></td><td class='mono'>" +
-      D.VARIABLES.map(v => esc(v.label.replace(/ \(default.*$/, "")) + ": " + optLabel(v.id, p.state[v.id])).join("<br>") +
+      D.VARIABLES.map(v => esc(v.label.replace(/ \([^)]*\)$/, "")) + ": " + optLabel(v.id, p.state[v.id])).join("<br>") +
       "</td><td>" + esc(p.note) + "</td></tr>").join("") + "</tbody></table></div>";
 
   // 3. indicators
@@ -37,7 +37,8 @@
     let h = '<div class="sheet" id="ind-' + i.id + '"><header><h2>Indicator ' + i.id + ": " + esc(i.name) + '</h2><span class="no">' + esc(i.area) + "</span></header><div class='body'>";
     h += "<p><span class='label'>Concept applied</span><br>" + esc(i.concept) + (i.concept.includes("spec area") ? " <span class='hyp'>TODO: group to confirm course concept wording</span>" : "") + "</p>";
     h += "<p><span class='label'>Score meaning</span><br>0\u2013100, higher is better for the people affected (" + esc(i.people) + ").</p>";
-    if (i.added) h += "<div class='todo'><b>Added by this build \u00b7 not in the doc</b>" + esc(i.docNote) + "</div>";
+    if (i.justification) h += "<p><span class='label'>Justification</span><br>" + esc(i.justification) + (i.docScored ? "" : " <span class='hyp'>hypothetical values</span>") + "</p>";
+    if (i.added) h += "<p class='legend mono'><span class='hyp'>hypothetical values</span> Kept as an indicator. " + esc(i.docNote) + "</p>";
     else {
       if (d) h += "<p><span class='label'>Measures (verbatim from doc)</span><br>" + esc(d.measures) + "</p><p><span class='label'>Ethical justification (verbatim from doc)</span><br>" + esc(d.justification) + "</p>";
       else h += todo("Measures and Ethical Justification are empty in the doc", i.owner, "Write the indicator's Measures and Ethical Justification here. The scores below follow the doc's direction only.");
@@ -49,15 +50,15 @@
   }).join("");
 
   // 4. rules register
-  const varLabel = id => E.varById[id].label.replace(/ \(default.*$/, "");
+  const varLabel = id => E.varById[id].label.replace(/ \([^)]*\)$/, "");
   const weightBasis = r => r.hyp
     ? "No doc score for this cell. Scores " + r.score.map(sg).join("/") + " were set to follow the doc's direction; weight " + M.unit + " per point. " + hypTag
     : "Doc sample scores " + r.score.map(sg).join("/") + " \u2192 effects " + eff(r).map(sg).join("/") + " via (score \u2212 1) \u00d7 " + M.unit + ". Scores " + docTag + "; weight " + hypTag;
   const assumption = r => {
     let a = r.hyp ? "Value is hypothetical; only the direction (better/worse) is supported by the doc." : "The doc's sample score is taken as the full effect of this option on this indicator.";
-    if (r.varId === "retention") a += " The group has not decided 15 vs 30 days; the simulator defaults to 30.";
+    if (r.varId === "retention") a += " The group settled on 30-day retention for the recommended setup; 15 days remains available and is used in the Privacy first preset as a stricter contrast.";
     if (r.requiresText) a += " " + r.requiresText;
-    if (r.ind === "h") a += " Security reach is not a doc indicator.";
+    if (r.ind === "h") a += " Security reach is not a named indicator in the doc; it is kept to show the trade-off. Fewer cameras, record-only analytics and shorter retention reduce what security can detect and investigate; the doc names this as the trade-off of the recommended setup. Values are hypothetical.";
     return a;
   };
   $("#rules-wrap").innerHTML = D.INDICATORS.map(i => {

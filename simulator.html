@@ -27,7 +27,7 @@
    <div class="presets" id="presets"></div>
    <p class="presetnote" id="presetnote"></p>
    <form id="controls" aria-label="Decision variables" onsubmit="return false"></form>
-   <p class="legend mono">Retention: the group has not yet agreed on 15 vs 30 days. 30 days is the default and needs group agreement.</p>
+   <p class="legend mono">The group settled on 30 days as the recommended retention. 15 days stays in the Privacy first preset as a stricter contrast.</p>
   </div></section>
  </div>
  <div>
@@ -44,7 +44,10 @@
   </div></section>
 
   <section class="sheet" aria-labelledby="h-ind"><header><h2 id="h-ind">§ B · Consequence register</h2><span class="no">8 indicators · 0–100 · higher is better</span></header>
-  <div class="body" id="indicators"></div></section>
+  <div class="body">
+   <p class="legend mono" id="reach-note">Security reach is kept as an indicator: fewer cameras, record-only analytics and shorter retention reduce what security can detect and investigate; the doc names this as the trade-off of the recommended setup. Its values are <span class="hyp">hypothetical</span>.</p>
+   <div id="indicators"></div>
+  </div></section>
 
   <section class="sheet findings" aria-labelledby="h-find"><header><h2 id="h-find">§ C · Findings generated from the rules</h2><span class="no">updates with every choice</span></header>
   <div class="body">

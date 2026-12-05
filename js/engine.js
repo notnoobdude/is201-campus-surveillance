@@ -34,7 +34,7 @@
   }
 
   function ifText(p) {
-    if (p.kind === "rule") return varById[p.rule.varId].label.replace(/ \(default.*$/, "") + " = " + varById[p.rule.varId].options[p.opt].label;
+    if (p.kind === "rule") return varById[p.rule.varId].label.replace(/ \([^)]*\)$/, "") + " = " + varById[p.rule.varId].options[p.opt].label;
     return p.case.text;
   }
 
@@ -81,7 +81,7 @@
     const A = compute(stateA), B = compute(stateB);
     const vars = D.VARIABLES.filter(v => stateA[v.id] !== stateB[v.id]).map(v => ({
       id: v.id,
-      label: v.label.replace(/ \(default.*$/, ""),
+      label: v.label.replace(/ \([^)]*\)$/, ""),
       optionA: v.options[stateA[v.id]],
       optionB: v.options[stateB[v.id]]
     }));

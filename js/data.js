@@ -28,7 +28,7 @@
       { key: "A", label: "Record only", gain: "Students are not scanned and no AI makes decisions about them.", lose: "Security relies on people to review footage, so incidents may be detected less often." },
       { key: "B", label: "Motion alert", gain: "Guards get alerts when something moves.", lose: "Motion alerts can trigger false alarms that waste time or wrongly single out a student." },
       { key: "C", label: "Facial recognition", gain: "Security and attendance can identify people automatically.", lose: "Some groups may be wrongly flagged or missed more often; NIST found demographic differentials in most algorithms it studied." } ] },
-    { id: "retention", label: "Data retention period (default 30 days; group still to agree 15 vs 30)", options: [
+    { id: "retention", label: "Data retention period (recommended: 30 days)", options: [
       { key: "A", label: "15 days", gain: "Less stored footage exists to be breached or misused.", lose: "A dispute or investigation that starts after 15 days has no footage to review." },
       { key: "B", label: "30 days", gain: "Long enough to review a dispute or an investigation (the doc's middle path).", lose: "More footage is stored for longer than with 15 days." },
       { key: "C", label: "Indefinite", gain: "Administrators and police can look back at any time.", lose: "Students face more exposure, secondary use and discipline risk from an ever-growing store." } ] },
@@ -43,7 +43,7 @@
     { id: "hosting", label: "Hosting", options: [
       { key: "A", label: "Third-party cloud", gain: "The campus needs no trained on-premises staff.", lose: "Footage sits with an outside vendor; the campus depends on the vendor for uptime and audits, and emissions are relocated to data centers." },
       { key: "B", label: "On-premises storage", gain: "The campus keeps control of footage and audits.", lose: "Needs trained staff to run and secure it." },
-      { key: "C", label: "On-premises with edge processing and low-power cameras", gain: "Lower power use, and processing can keep working during network outages.", lose: "Needs trained staff to run on-premises and edge systems." } ] }
+      { key: "C", label: "On-premises storage with face matching done on edge devices (no footage or face data leaves campus)", gain: "No footage or face data leaves campus; lower power use, and processing can keep working during network outages.", lose: "Needs trained staff to run on-premises storage and edge devices." } ] }
   ];
 
   const INDICATORS = [
@@ -71,8 +71,9 @@
       docNote: "Doc has four sub-indicators (algorithmic fairness gap; transparency and explainability gap; oversight and accountability gap; reliability and overreliance risk) but no Measures, Ethical Justification, effect table or scoring table.",
       sub: ["Algorithmic fairness gap: \"Does the AI make more mistakes for some people than others?\"", "Transparency and explainability gap: \"Can people understand what the AI does and why it flagged someone?\"", "Oversight and accountability gap: \"Is a human checking the AI, and can someone be held responsible?\"", "Reliability and overreliance risk: \"How often is the AI wrong, and do staff trust it too much?\""],
       people: "Students who could be wrongly matched or flagged by AI, and guards who act on alerts", docScored: false },
-    { id: "h", name: "Security reach (detection and response)", area: "Added by this build, not in the doc", concept: "The trade-off the doc names: \"The main trade-off is security reach\"", owner: "Group to confirm",
-      docNote: "NOT an indicator in the doc. Added so the model has a real trade-off: the doc says its recommended package 'gives up facial recognition and wide coverage, so it may detect fewer incidents and will rely more on human review'. Every value is hypothetical.",
+    { id: "h", name: "Security reach (detection and response)", area: "Doc trade-off (values are hypothetical)", concept: "The trade-off the doc names: \"The main trade-off is security reach\"", owner: null,
+      justification: "Fewer cameras, record-only analytics and shorter retention reduce what security can detect and investigate; the doc names this as the trade-off of the recommended setup.",
+      docNote: "Not a named indicator in the doc, but kept so the model shows a real trade-off. The doc says its recommended package 'gives up facial recognition and wide coverage, so it may detect fewer incidents and will rely more on human review'. Every value is hypothetical. Justification: Fewer cameras, record-only analytics and shorter retention reduce what security can detect and investigate; the doc names this as the trade-off of the recommended setup.",
       sub: [], people: "Security staff, and the students who rely on incidents being detected", docScored: false, added: true }
   ];
 
@@ -179,17 +180,13 @@
       rationale: "Option B on every variable, including 30-day retention, as a middle starting point for comparison.",
       note: "Starting state: option B everywhere (retention 30 days). Not a recommended package; a midpoint so other presets can be compared against it.",
       state: { coverage: 1, analytics: 1, retention: 1, access: 1, transparency: 1, hosting: 1 } },
-    { id: "rec", label: "Recommended setup (doc): on-premises storage",
-      rationale: "The doc's strongest overall package: entrances only, record only, 30-day retention, security with audit logs, published policy and an oversight board, on-premises storage.",
-      note: "The doc's strongest overall package: entrances only, record-only analytics, 30-day retention, security staff with audit logs, published policy with notice and a student-faculty oversight board, on-premises storage. The doc says 'on-premises storage or edge processing'; this button picks on-premises storage. The group should confirm hosting (on-premises vs edge).",
-      state: { coverage: 0, analytics: 0, retention: 1, access: 1, transparency: 2, hosting: 1 } },
-    { id: "rec-edge", label: "Recommended setup (doc): edge variant",
-      rationale: "The same recommended package, with on-premises edge processing and low-power cameras (the doc's other hosting wording).",
-      note: "Same package as the recommended setup, with on-premises edge processing and low-power cameras. The group should confirm hosting (on-premises vs edge).",
+    { id: "rec", label: "Recommended setup",
+      rationale: "The group's recommended package: entrances only, record only, 30-day retention, security with audit logs, published policy and an oversight board, and on-premises storage with face matching done on edge devices (no footage or face data leaves campus).",
+      note: "The group's recommended package, matching the doc's strongest overall setup, with 30-day retention (the doc's middle path and the group's decision) and hosting as on-premises storage with face matching done on edge devices, so no footage or face data leaves campus. The doc also mentions 15-day retention in some pairings; that stricter window is kept in the Privacy first preset as a contrast.",
       state: { coverage: 0, analytics: 0, retention: 1, access: 1, transparency: 2, hosting: 2 } },
     { id: "privacy", label: "Privacy first",
-      rationale: "The doc's privacy-protective options: entrances only, record only, 15-day retention, security with audit logs, published policy and an oversight board, and on-premises edge processing. 15 days vs the overall package's 30, and edge vs on-premises storage, are judgement calls for the group to confirm.",
-      note: "Chosen from the doc's privacy tables and interaction recommendations: coverage limited to entrances and recording only (privacy intrusion 'goes down / better'); short retention and deletion (data-collection risk); access limited to security staff with audit logs (limit access and ensure accountability); published policy, notices and an oversight board (data rights); edge processing with short retention 'keeps the data local and small'. Unlike the overall recommended package, this uses 15-day retention (the pairing 'Record only with 15-day retention') rather than 30. The group still needs to agree 15 vs 30 days, and on-premises storage vs edge hosting.",
+      rationale: "The same privacy-protective choices as the recommended setup, except 15-day retention instead of 30, as a stricter contrast. Hosting is also on-premises storage with face matching done on edge devices (no footage or face data leaves campus).",
+      note: "Same coverage, analytics, access, transparency and hosting as the recommended setup. Retention is 15 days rather than 30, as a stricter contrast drawn from the doc's pairing 'Record only with 15-day retention' and its short-retention privacy reasoning. The group settled on 30 days for the recommended setup.",
       state: { coverage: 0, analytics: 0, retention: 0, access: 1, transparency: 2, hosting: 2 } },
     { id: "max-reach", label: "Widest reach (comparison scenario)",
       rationale: "A build-added contrast, not a doc recommendation: facial recognition in dorms and classrooms, indefinite retention, open access, signage only, third-party cloud.",

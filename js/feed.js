@@ -6,7 +6,7 @@
   const SURFACE = [
     "third-party vendor cloud + network path + campus accounts",
     "campus server room + campus accounts only",
-    "campus server + edge devices; processing stays near the camera"
+    "on-premises storage + edge devices; no footage or face data leaves campus"
   ];
   function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
@@ -96,7 +96,7 @@
       if (day % 3 === 1) {
         if (s.hosting === 0) add("HOST", "sys", "Upload to vendor cloud. Uptime and audit evidence depend on the vendor.", at());
         if (s.hosting === 1) add("HOST", "sys", "Write to campus server. Campus staff control storage and audits.", at());
-        if (s.hosting === 2) add("HOST", "sys", "Processed at the edge on low-power cameras; campus server stores results.", at());
+        if (s.hosting === 2) add("HOST", "sys", "On-premises storage with face matching on edge devices; no footage or face data leaves campus.", at());
       }
       purge(s, false);
       stats();
@@ -116,7 +116,7 @@
     function configChanged(prev, s) {
       if (!prev) { add("SYS", "sys", "Feed started. Restrooms and lactation rooms are a fixed exclusion in every coverage option.", "D" + pad(day, 3)); stats(); return; }
       D.VARIABLES.forEach(v => {
-        if (prev[v.id] !== s[v.id]) add("CONFIG", "sys", v.label.replace(/ \(default.*$/, "") + ": " + v.options[prev[v.id]].label + " \u2192 " + v.options[s[v.id]].label + ".", "D" + pad(day, 3));
+        if (prev[v.id] !== s[v.id]) add("CONFIG", "sys", v.label.replace(/ \([^)]*\)$/, "") + ": " + v.options[prev[v.id]].label + " \u2192 " + v.options[s[v.id]].label + ".", "D" + pad(day, 3));
       });
       if (prev.retention !== s.retention) purge(s, true);
       stats();

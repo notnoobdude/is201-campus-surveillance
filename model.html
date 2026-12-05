@@ -32,10 +32,10 @@
 
 <section class="sheet" id="vars" aria-labelledby="h-vars"><header><h2 id="h-vars">§ 02 · Decision variables</h2><span class="no">6 variables · 3 options each (from the doc)</span></header>
 <div class="body"><div class="tablewrap"><table id="vars-table"></table></div>
-<p class="legend mono">Retention is undecided between 15 and 30 days in the group; the simulator defaults to 30 days and this needs group agreement. The doc&rsquo;s recommended hosting reads &ldquo;on-premises storage or edge processing&rdquo;, so the simulator offers both as presets.</p></div></section>
+<p class="legend mono">The group settled on 30-day retention for the recommended setup (the doc&rsquo;s middle path). Some pairings in the doc recommend 15 days; those quotes are kept verbatim below, and 15 days remains in the Privacy first preset as a stricter contrast. Recommended hosting is on-premises storage with face matching done on edge devices, so no footage or face data leaves campus.</p></div></section>
 
 <section class="sheet" id="presets" aria-labelledby="h-presets"><header><h2 id="h-presets">§ 02b · Presets</h2><span class="no">generated from js/data.js</span></header>
-<div class="body"><p>Each preset is a starting combination of the six decisions. The Privacy first preset uses the doc&rsquo;s privacy-protective options; two of its choices (15-day vs 30-day retention, and edge vs on-premises storage) are judgement calls for the group to confirm. The table is generated from the same <code>PRESETS</code> list the simulator uses.</p>
+<div class="body"><p>Each preset is a starting combination of the six decisions. The Recommended preset uses 30-day retention and on-premises storage with face matching done on edge devices. The Privacy first preset uses the same hosting and the other recommended choices, with 15-day retention as a stricter contrast. The table is generated from the same <code>PRESETS</code> list the simulator uses.</p>
 <div id="presets-table"></div></div></section>
 
 <section id="inds" aria-labelledby="h-inds"><h2 id="h-inds" class="label" style="margin:0 0 .6rem">§ 03 · Consequence indicators</h2><div id="indicators"></div></section>
@@ -56,8 +56,9 @@
   <li><b>Equal weight per doc point.</b> One weight is used for every variable and indicator.</li>
   <li><b>Direction follows the doc.</b> Where the doc is silent on a number, the build sets a value that follows the doc&rsquo;s stated direction (better or worse).</li>
   <li><b>Higher is better.</b> All indicators are shown so that a higher score is better for the people affected.</li>
-  <li><b>Security reach</b> is added by this build as the doc&rsquo;s named trade-off; it is not a doc indicator.</li>
-  <li><b>Retention</b> options are 15 days, 30 days and indefinite; the group has not yet chosen between 15 and 30.</li>
+  <li><b>Security reach</b> is kept as an indicator so the model shows a real trade-off. Fewer cameras, record-only analytics and shorter retention reduce what security can detect and investigate; the doc names this as the trade-off of the recommended setup. It is not a named indicator in the doc, and its values are hypothetical.</li>
+  <li><b>Retention</b> options are 15 days, 30 days and indefinite. The group settled on 30 days for the recommended setup; 15 days is kept in the Privacy first preset as a stricter contrast.</li>
+  <li><b>Hosting.</b> The recommended and Privacy first presets use on-premises storage with face matching done on edge devices, so no footage or face data leaves campus. Option B (on-premises storage only) remains available as a decision.</li>
   <li><b>Simulated feed.</b> The feed on the Simulator page is fake data driven by the settings; it illustrates behaviour and does not feed the scores.</li>
  </ul>
  </div><div>

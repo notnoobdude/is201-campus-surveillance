@@ -25,4 +25,4 @@ Run locally: `python3 -m http.server` in this folder.
 
 - **Compare mode** on `simulator.html`: Pin as A, then change decisions as B. Side-by-side scores, signed deltas, differing variables, and the rules/interactions whose effects differ. Swap, Load A, and Clear pin.
 - **Indicator trace**: click or keyboard-activate a score to see every rule and interaction that fired, with baseline, sum, cap and final score. Escape closes. Matching rows in the rules table are highlighted.
-- **Presets**: Neutral, the doc's recommended setup (on-premises and edge), Privacy first, and Widest reach. Each has a one-line rationale. Privacy first and the two recommended hosting variants include judgement calls for the group to confirm.
+- **Presets**: Neutral, Recommended (30-day retention; on-premises storage with face matching on edge devices), Privacy first (same package with 15-day retention as a stricter contrast), and Widest reach. Each has a one-line rationale.

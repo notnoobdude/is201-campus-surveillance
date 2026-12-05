@@ -4,7 +4,7 @@
   const $ = s => document.querySelector(s);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const short = v => v.label.replace(/ \(default.*$/, "");
+  const short = v => v.label.replace(/ \([^)]*\)$/, "");
   let state = Object.assign({}, D.PRESETS[0].state);
   let prev = null, lastVar = null, activePreset = "default";
   let shown = {};
