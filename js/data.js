@@ -9,7 +9,7 @@
     scenario: "Campus Surveillance: facial recognition for university attendance and security",
     due: "December 20, 2026, 11:59:59 PM (GMT+8)",
     caseNo: "IS201-CS/2026",
-    members: ["Dan Fabro", "Ai-Vee Fulgencio", "Hazel Hiloma", "Zaheera Lucille Llanto", "Junna Mae Magno"]
+    members: ["Dan Fabro", "Hazel Hiloma", "Zaheera Lucille Llanto", "Junna Mae Magno"]
   };
 
   // Model constants. The doc gives sample scores (+2/+1/0) but no weights, so the weight per point is hypothetical.

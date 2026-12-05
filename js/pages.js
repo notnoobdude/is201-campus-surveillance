@@ -24,7 +24,6 @@
       "Dan Fabro": [null, "None outstanding."],
       "Hazel Hiloma": [null, "Equity and Social Justice (a): Measures, Ethical Justification, effect and scoring tables. AI (g): Measures, Ethical Justification, effect and scoring tables."],
       "Junna Mae Magno": [null, "Technology Governance and Responsible Innovation (b): whole section. Privacy, Data and Digital Rights (e): effect and scoring tables."],
-      "Ai-Vee Fulgencio": [null, "No doc gap assigned yet."],
       "Zaheera Lucille Llanto": [null, "No doc gap assigned yet."]
     };
     $("#who-body").innerHTML = D.META.members.map(m => {
