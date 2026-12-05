@@ -21,7 +21,7 @@
     const others = D.META.members.filter(m => m !== "Dan Fabro");
     $("#ai-others").innerHTML = others.map(m => '<div class="todo"><b>TODO for group \u00b7 AI use statement \u00b7 owner: ' + esc(m) + "</b>Which AI tools did you use, for what tasks, and how did you verify the outputs (or state that none were used)? The doc has no statement for you yet.</div>").join("");
     const gaps = {
-      "Dan Fabro": ["From the doc\u2019s AI statement: drafted and structured the Quality, Reliability, and Professional Responsibility indicator and the Variable Interactions section.", "Dan to confirm and add other work."],
+      "Dan Fabro": [null, "None outstanding."],
       "Hazel Hiloma": [null, "Equity and Social Justice (a): Measures, Ethical Justification, effect and scoring tables. AI (g): Measures, Ethical Justification, effect and scoring tables."],
       "Junna Mae Magno": [null, "Technology Governance and Responsible Innovation (b): whole section. Privacy, Data and Digital Rights (e): effect and scoring tables."],
       "Ai-Vee Fulgencio": [null, "No doc gap assigned yet."],
@@ -29,6 +29,10 @@
     };
     $("#who-body").innerHTML = D.META.members.map(m => {
       const g = gaps[m] || [null, ""];
+      const done = {
+        "Dan Fabro": ["Drafted and structured the Quality, Reliability, and Professional Responsibility indicator and the Variable Interactions section", "Built the website", "Proofread the draft content for the website", "QA\u2019d the website", "Looked for references"]
+      };
+      if (done[m]) return "<tr><td><b>" + esc(m) + "</b></td><td><ul>" + done[m].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></td><td>" + esc(g[1]) + '</td><td><span class="hyp">TODO</span></td></tr>';
       return "<tr><td><b>" + esc(m) + "</b></td><td>" + (g[0] ? esc(g[0]) + " " : "") + '<div class="todo"><b>TODO \u00b7 owner: ' + esc(m) + "</b>List your specific contributions.</div></td><td>" + esc(g[1]) + '</td><td><span class="hyp">TODO</span></td></tr>';
     }).join("");
   }
