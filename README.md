@@ -1,10 +1,22 @@
-# IS 201 Campus Surveillance Simulator (scaffold)
+# IS 201 Campus Surveillance Simulator
 
-Private repo. Scaffold only: Vite + vanilla JS. Layout = Controls | Simulation (events feed) | Scores.
-All labels are generic/TBD until the professor's official Final Project requirements are applied.
-Data is fake (`src/sim/generator.js`). Not deployed.
+Panic! at the Data Breach · IS 201 Computer Ethics · Technology and Society Ethics Simulator.
 
-    npm install && npm run dev
-    npm run build   # outputs dist/ (regenerable, git-ignored)
+Plain HTML, CSS and JavaScript. No build step, no dependencies; every path is relative so it works from a GitHub Pages `/repo-name/` subpath.
 
-Reference notes about the group draft doc are kept outside the repo (/workspace/is201-site-notes).
+| File | Purpose |
+|---|---|
+| `index.html` | Home: group, members, scenario overview, video slot |
+| `simulator.html` | Decisions, 8 indicators, generated explanations, rules firing, simulated feed |
+| `model.html` | Calculation, variables, indicators, rules register, interactions, assumptions, hypothetical values |
+| `references.html` | References, AI use declaration, contributions table |
+| `js/data.js` | **Single source of truth**: variables, indicators, rules, interactions, presets. Edit values here. |
+| `js/engine.js` | Scoring engine (baseline 50 + effects, capped 0–100) |
+| `js/feed.js` | Simulated (fake) event feed |
+| `js/sim.js`, `js/model-page.js`, `js/pages.js` | Page scripts (all content generated from `data.js`) |
+| `js/doc-text.js` | Verbatim excerpts from the group draft doc |
+| `js/config.js` | `YOUTUBE_VIDEO_ID` for the Home page video |
+
+Values with `hyp: true` in `js/data.js` are hypothetical (the doc gives only a direction) and are labelled in the UI. Search the pages for `TODO for group` to find content the group still has to write.
+
+Run locally: `python3 -m http.server` in this folder.

@@ -1,41 +1,81 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex" />
-  <title>Campus Surveillance Simulator (scaffold, TBD)</title>
-  <link rel="stylesheet" href="/src/style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Panic! at the Data Breach · IS 201</title>
+<meta name="description" content="IS 201 Technology and Society Ethics Simulator: campus surveillance with facial recognition. Rule-based model, hypothetical values, simulated data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%2316150f%27/%3E%3Ccircle cx=%278%27 cy=%278%27 r=%274%27 fill=%27%23e8b02e%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
-  <a class="skip" href="#sim">Skip to simulation</a>
-  <header class="top">
-    <h1>Campus Surveillance Simulator <span class="tbd">TBD</span></h1>
-    <p class="meta">IS 201 Computer Ethics · Final Project · Group name, members and scenario text: TBD. Simulated data only.</p>
-  </header>
-  <main class="layout">
-    <section class="panel" aria-labelledby="controls-h">
-      <h2 id="controls-h">Controls</h2>
-      <p class="note">Decision variables TBD (pending the official project requirements).</p>
-      <div id="controls"></div>
-      <div class="row">
-        <button id="btn-step" type="button">Step</button>
-        <button id="btn-run" type="button" aria-pressed="false">Run</button>
-        <button id="btn-reset" type="button">Reset</button>
-      </div>
-    </section>
-    <section class="panel" id="sim" aria-labelledby="sim-h">
-      <h2 id="sim-h">Simulation</h2>
-      <p class="note">Events / logs feed (placeholder). Fake data only.</p>
-      <ol id="feed" class="feed" aria-live="polite"></ol>
-    </section>
-    <section class="panel" aria-labelledby="scores-h">
-      <h2 id="scores-h">Scores</h2>
-      <p class="note">Indicators and scoring TBD.</p>
-      <ul id="scores" class="scores"></ul>
-    </section>
-  </main>
-  <footer class="foot">Scaffold only. Labels are generic until the official requirements arrive.</footer>
-  <script type="module" src="/src/main.js"></script>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip"><span>Case file <b>IS201-CS/2026</b></span><span>IS 201 Computer Ethics · Final Project</span><span>Due <b>20 Dec 2026 · 11:59:59 PM GMT+8</b></span></div>
+<div class="mast"><div><h1>Panic! at the <em>Data Breach</em></h1><p class="sub">Campus surveillance ethics simulator · facial recognition for attendance and security</p></div><div><span class="stamp">Draft · hypothetical values · simulated data</span></div></div>
+<nav class="tabs" aria-label="Pages"><a href="./index.html" aria-current="page"><span>01</span>Home</a><a href="./simulator.html"><span>02</span>Simulator</a><a href="./model.html"><span>03</span>How the Model Works</a><a href="./references.html"><span>04</span>References, AI Use, Contributions</a></nav>
+<main id="main">
+
+<section class="sheet" aria-labelledby="h-case"><header><h2 id="h-case">§ 01 · Case record</h2><span class="no">FILE IS201-CS/2026</span></header>
+<div class="body cols">
+ <div>
+  <h3>Group</h3>
+  <p class="lede" id="group-name"></p>
+  <p class="label">Members (full names)</p>
+  <ul class="plain members" id="members"></ul>
+ </div>
+ <div>
+  <dl class="kv">
+   <dt>Course</dt><dd>IS 201 Computer Ethics</dd>
+   <dt>Project</dt><dd>Technology and Society Ethics Simulator</dd>
+   <dt>Scenario</dt><dd>Campus Surveillance: facial recognition for university attendance and security</dd>
+   <dt>Deadline</dt><dd>December 20, 2026, 11:59:59 PM (GMT+8)</dd>
+   <dt>Output</dt><dd>One interactive website, four pages, plus a 10–12 minute YouTube video</dd>
+  </dl>
+  <p><a href="./simulator.html">Open the simulator &rarr;</a></p>
+ </div>
+</div></section>
+
+<section class="sheet" aria-labelledby="h-over"><header><h2 id="h-over">§ 02 · Scenario overview</h2><span class="no">content from the group draft doc</span></header>
+<div class="body cols">
+ <div>
+  <h3>Context</h3>
+  <p>A university is deciding how to use cameras, and possibly facial recognition, for attendance and security. The National Privacy Commission&rsquo;s CCTV circular (NPC Circular No. 2024-02) says cameras may monitor only the intended spaces, must not zoom into private spaces, and are strictly prohibited in places like restrooms and lactation rooms. The circular defines video analytics to include AI algorithms and facial recognition and has no specific ban on facial recognition, so using it is legal but heavily regulated, which makes it a true dilemma. The EFF found that fear of school shootings and campus crime has led campuses to adopt systems beyond ordinary camera networks, with more than 250 technology purchases across over 200 universities in 37 US states.</p>
+  <h3>Societal significance</h3>
+  <p>Surveillance can make students feel constantly watched and pressure them to change their behavior even when doing nothing wrong, which can discourage free expression, association, and participation in campus life. NIST found empirical evidence of demographic differentials in the majority of the face recognition algorithms it studied, though it cautions that statements across algorithms are usually incorrect. Footage that administrators or police can easily obtain, and that is kept for a long time, is more likely to be used for discipline or police contact, and studies say marginalized students tend to face this more.</p>
+  <div class="todo"><b>TODO for group · rewrite or confirm the scenario overview in the group&rsquo;s own words</b>The paragraphs above are assembled from the group draft doc. Add anything the group wants to say about context and significance, and cite it on the References page.</div>
+ </div>
+ <div>
+  <h3>Affected stakeholders</h3>
+  <ul>
+   <li><b>Students</b>, especially dorm residents, low-income students, LGBTQ+ students, and students with disabilities (doc, Equity).</li>
+   <li><b>Security staff</b>, who monitor live feeds and review footage.</li>
+   <li><b>Administrators and police</b>, who may request footage and need a lawful basis.</li>
+   <li><b>The student-faculty oversight board</b>, if the campus sets one up.</li>
+   <li><b>Cloud vendors and campus IT</b>, who host and secure the data.</li>
+   <li><b>The environment</b>: energy, storage, e-waste and emissions (doc, Sustainability).</li>
+  </ul>
+  <div class="todo"><b>TODO for group · confirm stakeholder list</b>Add any stakeholder the group wants to name (for example faculty and non-teaching staff).</div>
+ </div>
+</div></section>
+
+<section class="sheet" aria-labelledby="h-vid"><header><h2 id="h-vid">§ 03 · Video exhibit</h2><span class="no">10–12 min · every member on camera</span></header>
+<div class="body">
+ <div class="video" id="video"></div>
+ <p class="legend mono">To embed the video, paste its YouTube ID into <code>YOUTUBE_VIDEO_ID</code> in <code>js/config.js</code>. The video must cover, in order: scenario and why it matters; model walkthrough; demo with contrasting decisions; ethical insights and limitations.</p>
+</div></section>
+
+<section class="sheet" aria-labelledby="h-nav"><header><h2 id="h-nav">§ 04 · Contents of this file</h2><span class="no">4 pages</span></header>
+<div class="body"><ul class="plain">
+ <li><a href="./simulator.html"><b>02 Simulator</b></a>: set 6 decisions, watch 8 indicators move, read why, who gains and loses, and the trade-off. A simulated feed shows camera events, audit entries, record expiry and oversight reviews.</li>
+ <li><a href="./model.html"><b>03 How the Model Works</b></a>: every IF / THEN / BECAUSE rule, the 7 interactions, the calculation, assumptions and limitations.</li>
+ <li><a href="./references.html"><b>04 References, AI Use, Contributions</b></a>: sources, the AI declaration and who did what.</li>
+</ul></div></section>
+
+</main>
+<footer class="foot">Panic! at the Data Breach · IS 201 Computer Ethics · Campus Surveillance · All scores are hypothetical illustrations of ethical trade-offs, not predictions. All feed data is simulated.</footer>
+<script src="./js/config.js"></script><script src="./js/data.js"></script><script src="./js/pages.js"></script>
 </body>
 </html>

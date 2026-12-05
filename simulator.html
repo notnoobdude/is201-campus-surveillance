@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator · Panic! at the Data Breach · IS 201</title>
+<meta name="description" content="IS 201 Technology and Society Ethics Simulator: campus surveillance with facial recognition. Rule-based model, hypothetical values, simulated data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%2316150f%27/%3E%3Ccircle cx=%278%27 cy=%278%27 r=%274%27 fill=%27%23e8b02e%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="simulator">
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip"><span>Case file <b>IS201-CS/2026</b></span><span>IS 201 Computer Ethics · Final Project</span><span>Due <b>20 Dec 2026 · 11:59:59 PM GMT+8</b></span></div>
+<div class="mast"><div><h1>The <em>Simulator</em></h1><p class="sub">Set the decisions · read the consequences · every number traceable to a rule</p></div><div><span class="stamp">Draft · hypothetical values · simulated data</span></div></div>
+<nav class="tabs" aria-label="Pages"><a href="./index.html"><span>01</span>Home</a><a href="./simulator.html" aria-current="page"><span>02</span>Simulator</a><a href="./model.html"><span>03</span>How the Model Works</a><a href="./references.html"><span>04</span>References, AI Use, Contributions</a></nav>
+<main id="main">
+
+<p class="legend mono" style="margin-top:0">Every score starts at 50, rule effects are added, and the result is capped at 0–100. Values marked <span class="hyp">hypothetical value</span> are placeholders for the group to adjust; the direction (better or worse) follows the group draft doc. <a href="./model.html">How the model works</a></p>
+<div class="simgrid">
+ <div class="sticky">
+  <section class="sheet" aria-labelledby="h-dec"><header><h2 id="h-dec">§ A · Decisions</h2><span class="no">6 variables</span></header>
+  <div class="body">
+   <p class="label">Presets</p>
+   <div class="presets" id="presets"></div>
+   <p class="presetnote" id="presetnote"></p>
+   <form id="controls" aria-label="Decision variables" onsubmit="return false"></form>
+   <p class="legend mono">Retention: the group has not yet agreed on 15 vs 30 days. 30 days is the default and needs group agreement.</p>
+  </div></section>
+ </div>
+ <div>
+  <section class="sheet" aria-labelledby="h-ind"><header><h2 id="h-ind">§ B · Consequence register</h2><span class="no">8 indicators · 0–100 · higher is better</span></header>
+  <div class="body" id="indicators"></div></section>
+
+  <section class="sheet findings" aria-labelledby="h-find"><header><h2 id="h-find">§ C · Findings generated from the rules</h2><span class="no">updates with every choice</span></header>
+  <div class="body">
+   <div class="sec"><h3>1 · Why the scores changed</h3><div id="why" aria-live="polite"></div></div>
+   <div class="sec"><h3>2 · Who gains, who loses</h3><div id="who"></div></div>
+   <div class="sec"><h3>3 · The trade-off</h3><div id="trade"></div></div>
+  </div></section>
+
+  <section class="sheet" aria-labelledby="h-rules"><header><h2 id="h-rules">§ D · Rules firing now</h2><span class="no" id="rulecount"></span></header>
+  <div class="body"><p class="legend mono">Shaded rows changed with your last choice. INT = interaction. The full register is on the <a href="./model.html#rules">model page</a>.</p>
+  <div class="tablewrap"><table id="rules"><thead><tr><th>Rule</th><th>IF</th><th>THEN</th><th>BECAUSE</th></tr></thead><tbody></tbody></table></div></div></section>
+
+  <section class="sheet cctv" id="feedroot" aria-labelledby="h-feed"><header><h2 id="h-feed"><span class="rec">REC</span> &nbsp;§ E · Camera and audit feed</h2><span class="no" style="color:#d9d3bd"><span class="fake">SIMULATED · FAKE DATA</span></span></header>
+   <div class="bar" id="feedstats" aria-live="off"></div>
+   <div class="ctrl"><button type="button" id="btn-step">Step 1 day</button><button type="button" id="btn-run" aria-pressed="false">Run</button><button type="button" id="btn-skip">+30 days</button><button type="button" id="btn-breach">Breach drill</button><button type="button" id="btn-clear">Clear log</button></div>
+   <ol class="log" id="log" aria-label="Simulated event log, newest first"></ol>
+  </section>
+ </div>
+</div>
+
+</main>
+<footer class="foot">Panic! at the Data Breach · IS 201 Computer Ethics · Campus Surveillance · All scores are hypothetical illustrations of ethical trade-offs, not predictions. All feed data is simulated.</footer>
+<script src="./js/data.js"></script><script src="./js/engine.js"></script><script src="./js/feed.js"></script><script src="./js/sim.js"></script>
+</body>
+</html>

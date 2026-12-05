@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Model Works · Panic! at the Data Breach · IS 201</title>
+<meta name="description" content="IS 201 Technology and Society Ethics Simulator: campus surveillance with facial recognition. Rule-based model, hypothetical values, simulated data only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%2316150f%27/%3E%3Ccircle cx=%278%27 cy=%278%27 r=%274%27 fill=%27%23e8b02e%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body data-page="model">
+<a class="skip" href="#main">Skip to content</a>
+<div class="strip"><span>Case file <b>IS201-CS/2026</b></span><span>IS 201 Computer Ethics · Final Project</span><span>Due <b>20 Dec 2026 · 11:59:59 PM GMT+8</b></span></div>
+<div class="mast"><div><h1>How the <em>Model</em> Works</h1><p class="sub">Rules written as IF decision, THEN indicator change, BECAUSE reasoning</p></div><div><span class="stamp">Draft · hypothetical values · simulated data</span></div></div>
+<nav class="tabs" aria-label="Pages"><a href="./index.html"><span>01</span>Home</a><a href="./simulator.html"><span>02</span>Simulator</a><a href="./model.html" aria-current="page"><span>03</span>How the Model Works</a><a href="./references.html"><span>04</span>References, AI Use, Contributions</a></nav>
+<main id="main">
+
+<nav class="toc" aria-label="On this page"><a href="#calc">Calculation</a><a href="#vars">Variables</a><a href="#inds">Indicators</a><a href="#rules">Rules</a><a href="#ints">Interactions</a><a href="#limits">Assumptions and limits</a><a href="#hyp">Hypothetical values</a></nav>
+<section class="sheet" id="calc" aria-labelledby="h-calc"><header><h2 id="h-calc">§ 01 · The calculation</h2><span class="no"><span class="hyp">values are hypothetical</span></span></header>
+<div class="body cols"><div>
+ <p class="lede">score = clamp( 50 + &Sigma; rule effects + &Sigma; interaction effects , 0 , 100 )</p>
+ <p>Each rule has the form <b>IF</b> a decision takes a value, <b>THEN</b> an indicator changes by a fixed amount, <b>BECAUSE</b> of the evidence or reasoning stated. Several variables feed each indicator, so choices trade off against each other. The rules table, the simulator&rsquo;s &ldquo;rules firing now&rdquo; table and the calculation under each indicator are all generated from the same file, <code>js/data.js</code>, so they cannot drift apart.</p>
+ <p><b>Mapping from the doc.</b> The group doc scores some indicators with a sample scoring table (+2 / +1 / 0, &ldquo;Highest = Secure, Lowest = At Risk&rdquo;) for Computing and Sustainability, Cybersecurity, and Quality, Reliability, and Professional Responsibility. We centre those scores on the middle value: effect = (score &minus; 1) &times; weight. The doc gives no weights, so the weight is a hypothetical value the group can change. For indicators where the doc has no scoring table, the build supplies hypothetical scores on the same +2 / +1 / 0 scale, chosen to follow the direction stated in the doc.</p>
+ <p><b>Interactions</b> are separate rules whose effect depends on the <i>value</i> of a second variable (for example, facial recognition only costs extra when retention is also indefinite). Each lists the doc&rsquo;s justification.</p>
+</div><div>
+ <div class="tablewrap"><table><caption>Doc score to effect</caption><tbody id="calc-map"></tbody></table></div><br>
+ <div class="tablewrap"><table><caption>Model constants</caption><tbody id="calc-vals"></tbody></table></div>
+</div></div></section>
+
+<section class="sheet" id="vars" aria-labelledby="h-vars"><header><h2 id="h-vars">§ 02 · Decision variables</h2><span class="no">6 variables · 3 options each (from the doc)</span></header>
+<div class="body"><div class="tablewrap"><table id="vars-table"></table></div>
+<p class="legend mono">Retention is undecided between 15 and 30 days in the group; the simulator defaults to 30 days and this needs group agreement. The doc&rsquo;s recommended hosting reads &ldquo;on-premises storage or edge processing&rdquo;, so the simulator offers both as presets.</p></div></section>
+
+<section id="inds" aria-labelledby="h-inds"><h2 id="h-inds" class="label" style="margin:0 0 .6rem">§ 03 · Consequence indicators</h2><div id="indicators"></div></section>
+
+<section class="sheet" id="rules" aria-labelledby="h-rules"><header><h2 id="h-rules">§ 04 · Rules register</h2><span class="no">generated from js/data.js</span></header>
+<div class="body"><p>Each row is one rule per variable. <b>THEN</b> shows the effect on the indicator for option A / B / C. Rows tagged <span class="docv">doc value</span> use the doc&rsquo;s own sample scores; rows tagged <span class="hyp">hypothetical value</span> have no number in the doc.</p>
+<div id="rules-wrap"></div></div></section>
+
+<section class="sheet" id="ints" aria-labelledby="h-ints"><header><h2 id="h-ints">§ 05 · Variable interactions</h2><span class="no">7 pairings from the doc · each a different pair</span></header>
+<div class="body"><div id="interactions"></div></div></section>
+
+<section class="sheet" id="limits" aria-labelledby="h-limits"><header><h2 id="h-limits">§ 06 · Model-wide assumptions and limitations</h2><span class="no">all values hypothetical</span></header>
+<div class="body cols"><div>
+ <h3>Assumptions</h3>
+ <ul>
+  <li><b>Hypothetical values.</b> Every number is an illustration of an ethical trade-off, not a prediction of real outcomes. Values without a number in the group doc are labelled hypothetical.</li>
+  <li><b>Additive model.</b> Each indicator is a baseline of 50 plus independent rule effects, and the 7 interactions are the only places where one variable changes another&rsquo;s effect.</li>
+  <li><b>Equal weight per doc point.</b> One weight is used for every variable and indicator.</li>
+  <li><b>Direction follows the doc.</b> Where the doc is silent on a number, the build sets a value that follows the doc&rsquo;s stated direction (better or worse).</li>
+  <li><b>Higher is better.</b> All indicators are shown so that a higher score is better for the people affected.</li>
+  <li><b>Security reach</b> is added by this build as the doc&rsquo;s named trade-off; it is not a doc indicator.</li>
+  <li><b>Retention</b> options are 15 days, 30 days and indefinite; the group has not yet chosen between 15 and 30.</li>
+  <li><b>Simulated feed.</b> The feed on the Simulator page is fake data driven by the settings; it illustrates behaviour and does not feed the scores.</li>
+ </ul>
+ </div><div>
+ <h3>Limitations</h3>
+ <ul>
+  <li>The model has no overall &ldquo;best&rdquo; score on purpose: indicators are not combined, because the trade-off between values is a judgment for the user.</li>
+  <li>Only six decisions are modelled; the doc fixes restrooms and similar spaces as excluded in every option rather than as a choice.</li>
+  <li>Effects are fixed per option; real campuses differ in size, staffing and law.</li>
+  <li>The doc notes that some cited figures are vendor or trade-press claims and should be treated as indicative.</li>
+  <li>Four indicators (Equity, Technology Governance, Privacy and AI) rest on hypothetical scores until the group supplies scoring tables, and the added Security reach indicator is entirely hypothetical.</li>
+ </ul>
+ <div class="todo"><b>TODO for group · whose perspectives the model may miss</b>The doc does not say whose voices were consulted (students, security staff, administrators, the board). Add the group&rsquo;s own reflection here.</div>
+ <div class="todo"><b>TODO for group · values the model leaves out</b>List any consequence the group thinks the model cannot capture.</div>
+</div></div></section>
+
+<section class="sheet" id="hyp" aria-labelledby="h-hyp"><header><h2 id="h-hyp">§ 07 · Register of hypothetical values</h2><span class="no">adjust in js/data.js</span></header>
+<div class="body" id="hyp-summary"></div></section>
+
+</main>
+<footer class="foot">Panic! at the Data Breach · IS 201 Computer Ethics · Campus Surveillance · All scores are hypothetical illustrations of ethical trade-offs, not predictions. All feed data is simulated.</footer>
+<script src="./js/config.js"></script><script src="./js/data.js"></script><script src="./js/doc-text.js"></script><script src="./js/engine.js"></script><script src="./js/model-page.js"></script>
+</body>
+</html>
