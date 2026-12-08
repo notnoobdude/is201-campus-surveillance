@@ -23,7 +23,7 @@
 <div class="body cols"><div>
  <p class="lede">score = clamp( 50 + &Sigma; rule effects + &Sigma; interaction effects , 0 , 100 )</p>
  <p>Each rule has the form <b>IF</b> a decision takes a value, <b>THEN</b> an indicator changes by a fixed amount, <b>BECAUSE</b> of the evidence or reasoning stated. Several variables feed each indicator, so choices trade off against each other. The rules table, the simulator&rsquo;s &ldquo;rules firing now&rdquo; table and the calculation under each indicator are all generated from the same file, <code>js/data.js</code>, so they cannot drift apart.</p>
- <p><b>Mapping from the doc.</b> The group doc scores some indicators with a sample scoring table (+2 / +1 / 0, &ldquo;Highest = Secure, Lowest = At Risk&rdquo;) for Computing and Sustainability, Cybersecurity, and Quality, Reliability, and Professional Responsibility. We centre those scores on the middle value: effect = (score &minus; 1) &times; weight. The doc gives no weights, so the weight is a hypothetical value the group can change. For indicators where the doc has no scoring table, the build supplies hypothetical scores on the same +2 / +1 / 0 scale, chosen to follow the direction stated in the doc.</p>
+ <p><b>Mapping from the doc.</b> The group doc scores every indicator with a sample scoring table (+2 / +1 / 0, &ldquo;Highest = Secure, Lowest = At Risk&rdquo;). We centre those scores on the middle value: effect = (score &minus; 1) &times; weight. The doc gives no weights, so the weight is a hypothetical value the group can change. Security reach, which the doc names as a trade-off but does not score, uses hypothetical scores on the same scale.</p>
  <p><b>Interactions</b> are separate rules whose effect depends on the <i>value</i> of a second variable (for example, facial recognition only costs extra when retention is also indefinite). Each lists the doc&rsquo;s justification.</p>
 </div><div>
  <div class="tablewrap"><table><caption>Doc score to effect</caption><tbody id="calc-map"></tbody></table></div><br>
@@ -68,10 +68,9 @@
   <li>Only six decisions are modelled; the doc fixes restrooms and similar spaces as excluded in every option rather than as a choice.</li>
   <li>Effects are fixed per option; real campuses differ in size, staffing and law.</li>
   <li>The doc notes that some cited figures are vendor or trade-press claims and should be treated as indicative.</li>
-  <li>Four indicators (Equity, Technology Governance, Privacy and AI) rest on hypothetical scores until the group supplies scoring tables, and the added Security reach indicator is entirely hypothetical.</li>
+  <li>All seven doc indicators now use the group&rsquo;s sample scoring tables. The added Security reach indicator, the weight per doc point and the interaction values are still hypothetical.</li>
  </ul>
- <div class="todo"><b>TODO for group · whose perspectives the model may miss</b>The doc does not say whose voices were consulted (students, security staff, administrators, the board). Add the group&rsquo;s own reflection here.</div>
- <div class="todo"><b>TODO for group · values the model leaves out</b>List any consequence the group thinks the model cannot capture.</div>
+ <div id="limits-doc"></div>
 </div></div></section>
 
 <section class="sheet" id="hyp" aria-labelledby="h-hyp"><header><h2 id="h-hyp">§ 07 · Register of hypothetical values</h2><span class="no">adjust in js/data.js</span></header>

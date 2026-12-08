@@ -14,25 +14,23 @@
   }
 
   if (page === "references") {
-    $("#refs").innerHTML = (DOC.refs || []).map(r => "<li>" + esc(r).replace(/(https?:\/\/\S+)/g, '<a href="$1">$1</a>') + "</li>").join("");
-    const listed = (DOC.refs || []).join(" ");
-    $("#refs-inline").innerHTML = (DOC.inlineRefs || []).filter(u => !listed.includes(u)).map(u => '<li><a href="' + esc(u) + '">' + esc(u) + "</a></li>").join("");
+    const fmt = r => esc(r).replace(/\*([^*]+)\*/g, "<i>$1</i>").replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>').replace("[verify date]", '<span class="hyp">verify date</span>');
+    $("#refs").innerHTML = (DOC.refs || []).map(r => "<li>" + fmt(r) + "</li>").join("");
     $("#ai-dan").textContent = DOC.ai || "";
-    const others = D.META.members.filter(m => m !== "Dan Fabro");
-    $("#ai-others").innerHTML = others.map(m => '<div class="todo"><b>TODO for group \u00b7 AI use statement \u00b7 owner: ' + esc(m) + "</b>Which AI tools did you use, for what tasks, and how did you verify the outputs (or state that none were used)? The doc has no statement for you yet.</div>").join("");
-    const gaps = {
-      "Dan Fabro": [null, "None outstanding."],
-      "Hazel Hiloma": [null, "Equity and Social Justice (a): Measures, Ethical Justification, effect and scoring tables. AI (g): Measures, Ethical Justification, effect and scoring tables."],
-      "Junna Mae Magno": [null, "Technology Governance and Responsible Innovation (b): whole section. Privacy, Data and Digital Rights (e): effect and scoring tables."],
-      "Zaheera Lucille Llanto": [null, "No doc gap assigned yet."]
+    const stated = DOC.aiOthers || {};
+    $("#ai-others").innerHTML = D.META.members.filter(m => m !== "Dan Fabro").map(m => stated[m]
+      ? "<h3>" + esc(m) + '</h3><blockquote style="margin:.4rem 0;padding:.4rem 1rem;border-left:3px solid var(--ink)">' + esc(stated[m]) + "</blockquote>"
+      : '<div class="todo"><b>TODO for group \u00b7 AI use statement \u00b7 owner: ' + esc(m) + "</b>To be provided. Which AI tools did you use, for what tasks, and how did you check the outputs (or state that none were used)?</div>").join("");
+    const contrib = {
+      "Dan Fabro": [["Built the website", "Proofread the draft content for the website", "QA\u2019d the website", "Looked for references", "Wrote the Quality, Reliability, and Professional Responsibility indicator", "Wrote the Variable Interactions section", "Wrote the Technology Governance indicator and Privacy scoring", "Completed the Equity and AI indicator write-ups and scoring", "Wrote the Model Limitations and compiled the References"], false],
+      "Zaheera Lucille Llanto": [["Computing and Sustainability indicator", "Cybersecurity indicator", "Drafted the video script"], true],
+      "Hazel Hiloma": [["Equity and Social Justice sub-indicators and indicator table", "Artificial Intelligence sub-indicators"], true],
+      "Junna Mae Magno": [["Privacy, Data and Digital Rights indicator (measures, justification, sub-indicators, table)"], true]
     };
     $("#who-body").innerHTML = D.META.members.map(m => {
-      const g = gaps[m] || [null, ""];
-      const done = {
-        "Dan Fabro": ["Drafted and structured the Quality, Reliability, and Professional Responsibility indicator and the Variable Interactions section", "Built the website", "Proofread the draft content for the website", "QA\u2019d the website", "Looked for references"]
-      };
-      if (done[m]) return "<tr><td><b>" + esc(m) + "</b></td><td><ul>" + done[m].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></td><td>" + esc(g[1]) + '</td><td><span class="hyp">TODO</span></td></tr>';
-      return "<tr><td><b>" + esc(m) + "</b></td><td>" + (g[0] ? esc(g[0]) + " " : "") + '<div class="todo"><b>TODO \u00b7 owner: ' + esc(m) + "</b>List your specific contributions.</div></td><td>" + esc(g[1]) + '</td><td><span class="hyp">TODO</span></td></tr>';
+      const c = contrib[m] || [[], true];
+      const todoItems = [stated[m] || m === "Dan Fabro" ? null : "AI use statement"].filter(Boolean);
+      return "<tr><td><b>" + esc(m) + "</b></td><td><ul>" + c[0].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" + (c[1] ? '<span class="hyp">to confirm</span>' : "") + "</td><td>" + (todoItems.length ? esc(todoItems.join(", ")) : "None outstanding.") + '</td><td><span class="hyp">TODO</span></td></tr>';
     }).join("");
   }
 })();

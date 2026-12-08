@@ -80,4 +80,9 @@
   // 7. hypothetical register
   const hypRules = D.RULES.filter(r => r.hyp);
   $("#hyp-summary").innerHTML = "<p><b>" + hypRules.length + "</b> of <b>" + D.RULES.length + "</b> main rules use hypothetical scores (indicators " + [...new Set(hypRules.map(r => r.ind))].join(", ").toUpperCase() + "), all <b>" + D.INTERACTIONS.reduce((n, x) => n + x.cases.length, 0) + "</b> interaction cases use hypothetical sizes, and the weight per point (" + M.unit + ") is hypothetical. Everything labelled " + hypTag + " can be changed in <code>js/data.js</code> (<code>hyp: true</code>) and the simulator, this page and the rules table update together.</p>";
+  // 6. model limitations (verbatim from the doc)
+  if (DOC.limits && $("#limits-doc")) {
+    const li = a => "<ul>" + a.map(([h, t]) => "<li><b>" + esc(h) + "</b> " + esc(t) + "</li>").join("") + "</ul>";
+    $("#limits-doc").innerHTML = "<h3>From the group&rsquo;s Model Limitations</h3><p>" + esc(DOC.limits.intro) + "</p><p class='label'>Whose perspectives and values the model leaves out</p>" + li(DOC.limits.perspectives) + "<p class='label'>Assumptions (group doc)</p>" + li(DOC.limits.assumptions);
+  }
 })();
