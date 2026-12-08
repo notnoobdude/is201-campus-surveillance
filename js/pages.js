@@ -23,15 +23,15 @@
       : '<div class="todo"><b>TODO for group \u00b7 AI use statement \u00b7 owner: ' + esc(m) + "</b>To be provided. Which AI tools did you use, for what tasks, and how did you check the outputs (or state that none were used)?</div>").join("");
     const contrib = {
       "Dan Fabro": [["Built the website", "Proofread the draft content for the website", "QA\u2019d the website", "Looked for references", "Wrote the Quality, Reliability, and Professional Responsibility indicator", "Wrote the Variable Interactions section", "Wrote the Technology Governance indicator and Privacy scoring", "Completed the Equity and AI indicator write-ups and scoring", "Wrote the Model Limitations and compiled the References"], false],
-      "Zaheera Lucille Llanto": [["Computing and Sustainability indicator", "Cybersecurity indicator", "Drafted the video script"], true],
-      "Hazel Hiloma": [["Equity and Social Justice sub-indicators and indicator table", "Artificial Intelligence sub-indicators"], true],
+      "Zaheera Lucille Llanto": [["Computing and Sustainability indicator", "Cybersecurity indicator", "Drafted the video script"], false],
+      "Hazel Hiloma": [["Equity and Social Justice sub-indicators and indicator table", "Artificial Intelligence sub-indicators"], false],
       "Junna Mae Magno": [[], false]
     };
     const seg = { "Zaheera Lucille Llanto": "Intro and scenario (about 3 min)", "Hazel Hiloma": "Model walkthrough: variables, indicators, one interaction (about 3 min)", "Dan Fabro": "Simulator demo: presets and compare mode (about 3 min)", "Junna Mae Magno": "Ethical insights and limitations (about 2 to 3 min)" };
     $("#who-body").innerHTML = D.META.members.map(m => {
       const c = contrib[m] || [[], true];
       const todoItems = [stated[m] || m === "Dan Fabro" ? null : "AI use statement"].filter(Boolean);
-      return "<tr><td><b>" + esc(m) + "</b></td><td>" + (c[0].length ? "<ul>" + c[0].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "None listed.") + (c[1] ? '<span class="hyp">to confirm</span>' : "") + "</td><td>" + (todoItems.length ? esc(todoItems.join(", ")) : "None outstanding.") + '</td><td>' + esc(seg[m] || "") + "</td></tr>";
+      return "<tr><td><b>" + esc(m) + "</b></td><td>" + (c[0].length ? "<ul>" + c[0].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "None so far.") + (c[1] ? '<span class="hyp">to confirm</span>' : "") + "</td><td>" + (todoItems.length ? esc(todoItems.join(", ")) : "None outstanding.") + '</td><td>' + esc(seg[m] || "") + "</td></tr>";
     }).join("");
   }
 })();
