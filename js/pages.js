@@ -27,10 +27,11 @@
       "Hazel Hiloma": [["Equity and Social Justice sub-indicators and indicator table", "Artificial Intelligence sub-indicators"], true],
       "Junna Mae Magno": [["Privacy, Data and Digital Rights indicator (measures, justification, sub-indicators, table)"], true]
     };
+    const seg = { "Zaheera Lucille Llanto": "Intro and scenario (about 3 min)", "Hazel Hiloma": "Model walkthrough: variables, indicators, one interaction (about 3 min)", "Dan Fabro": "Simulator demo: presets and compare mode (about 3 min)", "Junna Mae Magno": "Ethical insights and limitations (about 2 to 3 min)" };
     $("#who-body").innerHTML = D.META.members.map(m => {
       const c = contrib[m] || [[], true];
       const todoItems = [stated[m] || m === "Dan Fabro" ? null : "AI use statement"].filter(Boolean);
-      return "<tr><td><b>" + esc(m) + "</b></td><td><ul>" + c[0].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" + (c[1] ? '<span class="hyp">to confirm</span>' : "") + "</td><td>" + (todoItems.length ? esc(todoItems.join(", ")) : "None outstanding.") + '</td><td><span class="hyp">TODO</span></td></tr>';
+      return "<tr><td><b>" + esc(m) + "</b></td><td><ul>" + c[0].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" + (c[1] ? '<span class="hyp">to confirm</span>' : "") + "</td><td>" + (todoItems.length ? esc(todoItems.join(", ")) : "None outstanding.") + '</td><td>' + esc(seg[m] || "") + "</td></tr>";
     }).join("");
   }
 })();
