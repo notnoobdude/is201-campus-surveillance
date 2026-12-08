@@ -104,7 +104,7 @@
     R("f2", "f", "analytics", [2, 1, 0], false, DOC_F, "Facial recognition stores more sensitive data that must be protected"),
     R("f3", "f", "retention", [2, 1, 0], false, DOC_F, "Longer retention increases exposure if breached"),
     R("f4", "f", "access", [2, 1, 0], false, DOC_F, "More authorised viewers increase insider-threat risk"),
-    R("f5", "f", "transparency", [2, 1, 0], false, DOC_F, "Oversight encourages stronger security practices"),
+    R("f5", "f", "transparency", [0, 1, 2], false, DOC_F, "Oversight encourages stronger security practices: signage only scores lowest, a published policy and notice scores in the middle, and an oversight board with periodic review scores highest"),
     R("f6", "f", "hosting", [0, 2, 1], false, DOC_F, "Choice of cloud, local storage, or edge processing changes attack surface"),
     // a Equity (no doc scoring: hypothetical values, doc direction)
     R("a1", "a", "coverage", [2, 1, 0], true, "Doc: Equity, differential surveillance burden", "The more cameras reach into daily-life spaces, the heavier and more uneven the burden becomes (cameras in dorm hallways affect students who live on campus every day)."),
