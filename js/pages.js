@@ -24,7 +24,7 @@
     const contrib = {
       "Dan Fabro": [["Built the website", "Proofread the draft content for the website", "QA\u2019d the website", "Looked for references", "Wrote the Quality, Reliability, and Professional Responsibility indicator", "Wrote the Variable Interactions section", "Wrote the Technology Governance indicator and Privacy scoring", "Completed the Equity and AI indicator write-ups and scoring", "Wrote the Model Limitations and compiled the References"], false],
       "Zaheera Lucille Llanto": [["Computing and Sustainability indicator", "Cybersecurity indicator", "Drafted the video script"], false],
-      "Hazel Hiloma": [["Equity and Social Justice sub-indicators and indicator table", "Artificial Intelligence sub-indicators"], false],
+      "Hazel Hiloma": [["Decision Variables", "Equity and Social Justice sub-indicators and indicator table", "Artificial Intelligence sub-indicators", "Provided references"], false],
       "Junna Mae Magno": [[], false]
     };
     const seg = { "Zaheera Lucille Llanto": "Intro and scenario (about 3 min)", "Hazel Hiloma": "Model walkthrough: variables, indicators, one interaction (about 3 min)", "Dan Fabro": "Simulator demo: presets and compare mode (about 3 min)", "Junna Mae Magno": "Ethical insights and limitations (about 2 to 3 min)" };
