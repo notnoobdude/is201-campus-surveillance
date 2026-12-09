@@ -51,7 +51,7 @@ window.SIM_DOC={
  },
  "aiOthers": {
   "Zaheera Lucille Llanto": "An AI tool (Microsoft Copilot) was used to support the development of the Computing and Sustainability and Cybersecurity consequence variables by providing idea-generation assistance and grammatical review. The final content was subsequently reviewed, edited, and finalized by the author.",
-  "Hazel Hiloma": "Claude, an AI assistant by Anthropic, was used to help draft the Decision Variables, the Equity and Social Justice sub-indicators and indicator table, and the Artificial Intelligence sub-indicators. The references it suggested were read and evaluated by the author for their relevance and usefulness to the project. All content was then edited, reviewed, verified, and finalized by the author."
+  "Hazel Hiloma": "Claude (Anthropic) was used to help draft the Decision Variables, the Equity and Social Justice sub-indicators and indicator table, and the Artificial Intelligence sub-indicators. The references it suggested were read and evaluated for their relevance and usefulness to the project. All content was then reviewed, edited, verified, and finalized by the author."
  },
  "limits": {
   "intro": "The simulator shows trade-offs. It does not predict real outcomes. These are its limits.",
