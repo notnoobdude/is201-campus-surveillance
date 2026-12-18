@@ -23,7 +23,7 @@ window.SIM_DOC={
   "*Data Privacy Act of 2012*, Republic Act No. 10173 (2012). https://lawphil.net/statutes/repacts/ra2012/ra_10173_2012.html",
   "Fischer-Lauder, H. (2026, September 4). *The hidden carbon cost of video surveillance, and what cloud-native systems change*. Impakter. https://impakter.com/carbon-cost-video-surveillance-cloud-systems/",
   "Grother, P., Ngan, M., & Hanaoka, K. (2019). *Face recognition vendor test (FRVT) part 3: Demographic effects* (NIST Interagency Report No. 8280). National Institute of Standards and Technology. https://nvlpubs.nist.gov/nistpubs/ir/2019/NIST.IR.8280.pdf",
-  "IBM Cloud Education Team. (2025, November 17). *What is green computing?* IBM. https://www.ibm.com/think/topics/green-computing [verify date]",
+  "IBM Cloud Education Team. (n.d.). *What is green computing?* IBM. Retrieved December 18, 2026, from https://www.ibm.com/think/topics/green-computing",
   "Information Commissioner's Office. (n.d.). *How can we comply with the data protection principles when using surveillance systems?* https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/cctv-and-video-surveillance/guidance-on-video-surveillance-including-cctv/how-can-we-comply-with-the-data-protection-principles-when-using-surveillance-systems",
   "Lecachey-Jarosz, S. (2024, July 9). *Environmentally responsible surveillance: 3 key considerations*. Axis Communications. https://newsroom.axis.com/en-us/blog/environmentally-friendly-surveillance",
   "Maass, D. (2021, March 9). *Scholars under surveillance: How campus police use high tech to spy on students*. Electronic Frontier Foundation. https://www.eff.org/deeplinks/2021/03/scholars-under-surveillance-how-campus-police-use-high-tech-spy-students",
