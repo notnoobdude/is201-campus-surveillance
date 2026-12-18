@@ -2,7 +2,7 @@
 
 Panic! at the Data Breach · IS 201 Computer Ethics · Technology and Society Ethics Simulator.
 
-Live site: https://notnoobdude.github.io/is201-campus-surveillance/
+**View the website:** [notnoobdude.github.io/is201-campus-surveillance](https://notnoobdude.github.io/is201-campus-surveillance/)
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies; every path is relative so it works from a GitHub Pages `/repo-name/` subpath.
 
